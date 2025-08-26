@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyGlow - Уходовая косметика</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .product-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .cart-badge { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Верхняя полоска - Акции -->
+    <div class="bg-pink-500 text-white text-center py-2 text-sm">
+        <span class="font-medium">🎉 Скидка 20% на первый заказ! Код: BEAUTY20</span>
+    </div>
+
+
+
+
+
+    <!-- Вторая полоска - Навигация -->
+    <nav class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-purple-600">BeautyGlow</div>
+            <div class="hidden md:flex space-x-8">
+                 <a href="http://127.0.0.1:5500/86-JS/project2/index.html#" target="_blank" class="text-gray-700 hover:text-purple-600 font-medium">главная</a>
+                <a href="http://127.0.0.1:5500/86-JS/project2/in4.html" class="text-gray-700 hover:text-purple-600 font-medium">Каталог</a>
+                <a href="http://127.0.0.1:5500/86-JS/project2/in2.html" target="_blank" class="text-gray-700 hover:text-purple-600 font-medium">Акции</a>
+                <a href="http://127.0.0.1:5500/86-JS/project2/in3.html" target="_blank" class="text-gray-700 hover:text-purple-600 font-medium">Популярные</a>
+                <a href="http://127.0.0.1:5500/86-JS/project2/in5.html#" class="text-gray-700 hover:text-purple-600 font-medium">Новинки</a>
+                <a href="http://127.0.0.1:5500/86-JS/project2/in6.html" class="text-gray-700 hover:text-purple-600 font-medium">О нас</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-700 hover:text-purple-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button onclick="toggleCart()" class="relative text-gray-700 hover:text-purple-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                    </svg>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Третья полоска - Категории
+    <div class="bg-purple-100 py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-6 text-sm">
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Очищение</a>
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Увлажнение</a>
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Антивозрастной уход</a>
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Маски</a>
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Сыворотки</a>
+                <a href="#" class="text-purple-700 hover:text-purple-900 font-medium py-1">Солнцезащита</a>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Главный баннер -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6">Красота начинается с ухода</h1>
+            <p class="text-xl mb-8 opacity-90">Откройте для себя премиальную уходовую косметику</p>
+          <a href="http://127.0.0.1:5500/86-JS/project2/in4.html" class="text-gray-700 hover:text-purple-600 font-medium">Каталог смотреть</a>
+        </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Популярные товары</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="productsGrid">
+                <!-- Товары будут добавлены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Корзина (боковая панель) -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-semibold">Корзина</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <p class="text-gray-500 text-center">Корзина пуста</p>
+        </div>
+        <div class="border-t p-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Итого:</span>
+                <span id="cartTotal" class="text-xl font-bold text-purple-600">0 ₽</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Overlay для корзины -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="toggleCart()"></div>
+
+    <script>
+        // Данные товаров
+        const products = [
+            {
+                id: 1,
+                name: "Увлажняющий крем для лица",
+                price: 2500,
+                image: "data:image/jpeg;base64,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",
+                description: "Интенсивное увлажнение на 24 часа"
+            },
+            {
+                id: 2,
+                name: "Очищающая пенка",
+                price: 1800,
+                image: "https://sugarlife.kz/sites/default/files/penka_shchetka.png",
+                description: "Мягкое очищение без пересушивания"
+            },
+            {
+                id: 3,
+                name: "Антивозрастная сыворотка",
+                price: 4200,
+                image: "data:image/jpeg;base64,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",
+                description: "Уменьшает морщины и повышает упругость"
+            },
+            {
+                id: 4,
+                name: "Питательная маска",
+                price: 3100,
+                image: "data:image/jpeg;base64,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",
+                description: "Глубокое питание и восстановление"
+            }
+        ];
+
+        let cart = [];
+
+        // Отображение товаров
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-purple-600">${product.price} ₽</span>
+                            <button onclick="addToCart(${product.id})" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Добавление в корзину
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        // Удаление из корзины
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+            updateCartCount();
+        }
+
+        // Изменение количества
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartDisplay();
+                    updateCartCount();
+                }
+            }
+        }
+
+        // Обновление отображения корзины
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Корзина пуста</p>';
+                cartTotal.textContent = '0 ₽';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between border-b pb-4 mb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+                        <div>
+                            <h4 class="font-medium text-sm">${item.name}</h4>
+                            <p class="text-purple-600 font-semibold">${item.price} ₽</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-sm hover:bg-gray-300">-</button>
+                        <span class="w-8 text-center">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-sm hover:bg-gray-300">+</button>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `${total.toLocaleString()} ₽`;
+        }
+
+        // Обновление счетчика корзины
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Переключение корзины
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Инициализация
+        displayProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'975269e0a409bf79',t:'MTc1NjIwMTcwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

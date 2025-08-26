@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyGlow - Каталог уходовой косметики</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">✨ BeautyGlow</h1>
+            <p class="text-xl opacity-90">Премиальная уходовая косметика для вашей красоты</p>
+        </div>
+    </header>
+
+    <!-- Category Filter -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button class="category-btn active px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg font-medium" data-category="all">
+                Все товары
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg font-medium" data-category="cleansing">
+                Очищение
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg font-medium" data-category="moisturizing">
+                Увлажнение
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg font-medium" data-category="anti-aging">
+                Антивозрастной уход
+            </button>
+            <button class="category-btn px-6 py-3 rounded-full bg-white shadow-md hover:shadow-lg font-medium" data-category="masks">
+                Маски
+            </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Product cards will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="text-6xl mb-4">🛍️</div>
+                <h3 class="text-2xl font-bold mb-2">Товар добавлен в корзину!</h3>
+                <p class="text-gray-600 mb-6">Спасибо за покупку. Продолжайте выбирать товары или оформите заказ.</p>
+                <button onclick="closeCart()" class="gradient-bg text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-opacity">
+                    Продолжить покупки
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Гель для умывания с гиалуроновой кислотой",
+                price: "1,290 ₽",
+                category: "cleansing",
+                image: "🧴",
+                description: "Мягко очищает кожу, сохраняя естественный баланс влаги"
+            },
+            {
+                id: 2,
+                name: "Увлажняющий крем с витамином E",
+                price: "2,150 ₽",
+                category: "moisturizing",
+                image: "🫙",
+                description: "Интенсивное увлажнение на 24 часа для всех типов кожи"
+            },
+            {
+                id: 3,
+                name: "Антивозрастная сыворотка с ретинолом",
+                price: "3,890 ₽",
+                category: "anti-aging",
+                image: "💧",
+                description: "Разглаживает морщины и повышает упругость кожи"
+            },
+            {
+                id: 4,
+                name: "Увлажняющая маска с алоэ вера",
+                price: "890 ₽",
+                category: "masks",
+                image: "🌿",
+                description: "Успокаивает и интенсивно увлажняет чувствительную кожу"
+            },
+            {
+                id: 5,
+                name: "Мицеллярная вода для снятия макияжа",
+                price: "750 ₽",
+                category: "cleansing",
+                image: "💦",
+                description: "Деликатно удаляет макияж, не раздражая кожу"
+            },
+            {
+                id: 6,
+                name: "Ночной восстанавливающий крем",
+                price: "2,890 ₽",
+                category: "moisturizing",
+                image: "🌙",
+                description: "Восстанавливает кожу во время сна, питает и увлажняет"
+            },
+            {
+                id: 7,
+                name: "Крем для глаз с пептидами",
+                price: "2,490 ₽",
+                category: "anti-aging",
+                image: "👁️",
+                description: "Уменьшает темные круги и отечность под глазами"
+            },
+            {
+                id: 8,
+                name: "Очищающая маска с углем",
+                price: "1,190 ₽",
+                category: "masks",
+                image: "⚫",
+                description: "Глубоко очищает поры и матирует жирную кожу"
+            },
+            {
+                id: 9,
+                name: "Пенка для умывания с салициловой кислотой",
+                price: "990 ₽",
+                category: "cleansing",
+                image: "🫧",
+                description: "Борется с несовершенствами и предотвращает появление акне"
+            },
+            {
+                id: 10,
+                name: "Гиалуроновая сыворотка",
+                price: "1,890 ₽",
+                category: "moisturizing",
+                image: "💎",
+                description: "Мгновенно увлажняет и придает коже сияние"
+            },
+            {
+                id: 11,
+                name: "Антивозрастной крем с коллагеном",
+                price: "3,290 ₽",
+                category: "anti-aging",
+                image: "✨",
+                description: "Повышает эластичность кожи и разглаживает морщины"
+            },
+            {
+                id: 12,
+                name: "Золотая маска для лица",
+                price: "1,590 ₽",
+                category: "masks",
+                image: "🏆",
+                description: "Роскошный уход с золотом для сияния и омоложения"
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="text-6xl mb-4 text-center">${product.image}</div>
+                        <h3 class="font-bold text-lg mb-2 text-gray-800 min-h-[3.5rem]">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4 min-h-[2.5rem]">${product.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="gradient-bg text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition-opacity">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Category filter functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                currentCategory = category;
+                renderProducts(category);
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeCart();
+            }
+        });
+
+        // Initial render
+        renderProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9752a94e163dd7f7',t:'MTc1NjIwNDMwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

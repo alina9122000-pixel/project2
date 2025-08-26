@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Популярная уходовая косметика</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .rating-stars {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+     <a href="http://127.0.0.1:5500/86-JS/project2/index.html#" target="_blank" class="text-gray-700 hover:text-purple-600 font-medium">главная</a>
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">✨ Популярная уходовая косметика</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">Откройте для себя лучшие средства для ухода за кожей от ведущих брендов</p>
+        </div>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="filterProducts('all')" class="filter-btn bg-purple-600 text-white px-6 py-3 rounded-full font-medium hover:bg-purple-700 transition-colors">
+                Все товары
+            </button>
+            <button onclick="filterProducts('cleanser')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors border">
+                Очищение
+            </button>
+            <button onclick="filterProducts('serum')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors border">
+                Сыворотки
+            </button>
+            <button onclick="filterProducts('moisturizer')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors border">
+                Увлажнение
+            </button>
+            <button onclick="filterProducts('sunscreen')" class="filter-btn bg-white text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors border">
+                Защита от солнца
+            </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Product cards will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div id="modal-content" class="p-8">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "CeraVe Foaming Facial Cleanser",
+                brand: "CeraVe",
+                category: "cleanser",
+                price: "₽890",
+                rating: 4.8,
+                reviews: 2847,
+                description: "Пенящееся средство для умывания с церамидами и гиалуроновой кислотой. Подходит для нормальной и жирной кожи.",
+                ingredients: "Церамиды, Гиалуроновая кислота, Ниацинамид",
+                skinType: "Нормальная, жирная кожа",
+                volume: "236 мл",
+                image: "🧴"
+            },
+            {
+                id: 2,
+                name: "The Ordinary Niacinamide 10% + Zinc 1%",
+                brand: "The Ordinary",
+                category: "serum",
+                price: "₽650",
+                rating: 4.6,
+                reviews: 5234,
+                description: "Высококонцентрированная сыворотка для сужения пор и контроля жирности кожи.",
+                ingredients: "Ниацинамид 10%, Цинк 1%",
+                skinType: "Жирная, проблемная кожа",
+                volume: "30 мл",
+                image: "💧"
+            },
+            {
+                id: 3,
+                name: "Neutrogena Hydro Boost Water Gel",
+                brand: "Neutrogena",
+                category: "moisturizer",
+                price: "₽1290",
+                rating: 4.7,
+                reviews: 1876,
+                description: "Легкий увлажняющий гель с гиалуроновой кислотой для интенсивного увлажнения.",
+                ingredients: "Гиалуроновая кислота, Глицерин",
+                skinType: "Все типы кожи",
+                volume: "50 мл",
+                image: "🌊"
+            },
+            {
+                id: 4,
+                name: "La Roche-Posay Anthelios SPF 50+",
+                brand: "La Roche-Posay",
+                category: "sunscreen",
+                price: "₽1590",
+                rating: 4.9,
+                reviews: 3421,
+                description: "Солнцезащитный крем с очень высокой степенью защиты для чувствительной кожи.",
+                ingredients: "Авобензон, Октиноксат, Термальная вода",
+                skinType: "Чувствительная кожа",
+                volume: "50 мл",
+                image: "☀️"
+            },
+            {
+                id: 5,
+                name: "Paula's Choice 2% BHA Liquid Exfoliant",
+                brand: "Paula's Choice",
+                category: "serum",
+                price: "₽2190",
+                rating: 4.8,
+                reviews: 4567,
+                description: "Жидкий эксфолиант с салициловой кислотой для очищения пор и выравнивания тона кожи.",
+                ingredients: "Салициловая кислота 2%, Экстракт зеленого чая",
+                skinType: "Жирная, проблемная кожа",
+                volume: "118 мл",
+                image: "✨"
+            },
+            {
+                id: 6,
+                name: "Clinique Dramatically Different Moisturizing Lotion+",
+                brand: "Clinique",
+                category: "moisturizer",
+                price: "₽2890",
+                rating: 4.5,
+                reviews: 2134,
+                description: "Увлажняющий лосьон с улучшенной формулой для укрепления защитного барьера кожи.",
+                ingredients: "Гиалуроновая кислота, Глицерин, Сквалан",
+                skinType: "Сухая, нормальная кожа",
+                volume: "125 мл",
+                image: "🌸"
+            },
+            {
+                id: 7,
+                name: "Garnier Micellar Cleansing Water",
+                brand: "Garnier",
+                category: "cleanser",
+                price: "₽390",
+                rating: 4.4,
+                reviews: 6789,
+                description: "Мицеллярная вода для деликатного очищения и снятия макияжа с чувствительной кожи.",
+                ingredients: "Мицеллы, Экстракт василька",
+                skinType: "Чувствительная кожа",
+                volume: "400 мл",
+                image: "💎"
+            },
+            {
+                id: 8,
+                name: "Vichy Capital Soleil SPF 50",
+                brand: "Vichy",
+                category: "sunscreen",
+                price: "₽1790",
+                rating: 4.6,
+                reviews: 1543,
+                description: "Солнцезащитный флюид с термальной водой Vichy для ежедневной защиты.",
+                ingredients: "Авобензон, Термальная вода Vichy",
+                skinType: "Все типы кожи",
+                volume: "40 мл",
+                image: "🛡️"
+            }
+        ];
+
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openModal(${product.id})">
+                    <div class="p-6">
+                        <div class="text-6xl mb-4 text-center">${product.image}</div>
+                        <div class="text-sm text-purple-600 font-medium mb-2">${product.brand}</div>
+                        <h3 class="font-semibold text-gray-900 mb-3 line-clamp-2 h-12">${product.name}</h3>
+                        <div class="flex items-center mb-3">
+                            <div class="rating-stars text-lg">★★★★★</div>
+                            <span class="text-sm text-gray-600 ml-2">${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">${product.price}</span>
+                            <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                                Подробнее
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-700', 'border');
+            });
+            event.target.classList.remove('bg-white', 'text-gray-700', 'border');
+            event.target.classList.add('bg-purple-600', 'text-white');
+
+            // Filter and render products
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filteredProducts);
+        }
+
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('product-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900">${product.name}</h2>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="text-8xl text-center mb-6 bg-gray-50 rounded-2xl py-12">${product.image}</div>
+                        <div class="text-center">
+                            <div class="text-lg text-purple-600 font-medium mb-2">${product.brand}</div>
+                            <div class="flex items-center justify-center mb-4">
+                                <div class="rating-stars text-xl">★★★★★</div>
+                                <span class="text-gray-600 ml-2">${product.rating} (${product.reviews} отзывов)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Описание</h3>
+                            <p class="text-gray-700">${product.description}</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Ключевые ингредиенты</h3>
+                            <p class="text-gray-700">${product.ingredients}</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Тип кожи</h3>
+                            <p class="text-gray-700">${product.skinType}</p>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h3 class="font-semibold text-gray-900 mb-2">Объем</h3>
+                            <p class="text-gray-700">${product.volume}</p>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-3xl font-bold text-purple-600">${product.price}</span>
+                            <button class="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('product-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize page
+        renderProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97529b04170c020f',t:'MTc1NjIwMzcyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
